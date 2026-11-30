@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ControleEstoque.Views.HomePage"
+             Title="Painel do Controle de Estoque"
+             BackgroundColor="{StaticResource CorFundo}">
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="12">
+
+            <Label Text="Resumo do Estoque"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource CorPrimaria}" />
+
+            <Border Style="{StaticResource CardEstilo}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnProdutosCardTapped" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Total de Produtos" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource CorPrimaria}" />
+                    <Label Text="20 itens cadastrados no sistema" TextColor="Gray" />
+                    <Label Text="Toque para gerenciar estoque →" TextColor="{StaticResource CorSecundaria}" FontSize="12" Margin="0,6,0,0" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardEstilo}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnAlertasCardTapped" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Alertas de Reposição" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource CorAlerta}" />
+                    <Label Text="0 produtos abaixo do estoque mínimo" TextColor="Gray" />
+                    <Label Text="Toque para ver lista de compras →" TextColor="{StaticResource CorAlerta}" FontSize="12" Margin="0,6,0,0" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardEstilo}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnMovimentacoesCardTapped" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Últimas Movimentações" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource CorSucesso}" />
+                    <Label Text="3 entradas e saídas registradas hoje" TextColor="Gray" />
+                    <Label Text="Toque para ver histórico →" TextColor="{StaticResource CorSucesso}" FontSize="12" Margin="0,6,0,0" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

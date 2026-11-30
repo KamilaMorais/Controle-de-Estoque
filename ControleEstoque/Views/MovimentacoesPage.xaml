@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ControleEstoque.Views.MovimentacoesPage"
+             Title="Movimentações"
+              BackgroundColor="#F8FAFC">
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="16">
+
+            <Label Text="Registrar Movimentação"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="#1E293B" />
+
+            <Border StrokeShape="RoundRectangle 12" BackgroundColor="White" Stroke="#E2E8F0" Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Nome do Produto" FontAttributes="Bold" TextColor="#1E293B" />
+                    <Entry x:Name="ProdutoEntry" Placeholder="Escreva aqui o produto" BackgroundColor="#F1F5F9" TextColor="#1E293B" />
+
+                    <Label Text="Quantidade" FontAttributes="Bold" TextColor="#1E293B" />
+                    <Entry x:Name="QuantidadeEntry" Placeholder="Escreva aqui a quantidade" Keyboard="Numeric" BackgroundColor="#F1F5F9" TextColor="#1E293B" />
+
+                    <Button Text="Registrar Entrada/Saída"
+                            Clicked="OnRegistrarClicked"
+                            BackgroundColor="#F59E0B"
+                            TextColor="#1E293B"
+                            FontAttributes="Bold"
+                            CornerRadius="8" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Últimas Movimentações"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="#1E293B"
+                   Margin="0,8,0,0" />
+
+            <CollectionView x:Name="ListaMovimentacoes">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border StrokeShape="RoundRectangle 10" BackgroundColor="White" Stroke="#E2E8F0" Padding="12" Margin="0,0,0,8">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding Produto}" FontSize="16" FontAttributes="Bold" TextColor="#1E293B" />
+                                <Label Text="{Binding Detalhes}" FontSize="13" TextColor="#64748B" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

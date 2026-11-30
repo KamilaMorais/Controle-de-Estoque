@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="ControleEstoque.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:ControleEstoque"
+    Title="ControleEstoque"
+    FlyoutBehavior="Flyout"
+    Shell.BackgroundColor="{StaticResource CorPrimaria}"
+    Shell.TitleColor="White">
+
+    <TabBar>
+        <ShellContent
+            Title="Início"
+            Icon="home.png"
+            ContentTemplate="{DataTemplate views:HomePage}"
+            Route="HomePage" />
+
+        <Tab Title="Estoque" Icon="dotnet_bot.png">
+            <ShellContent
+                Title="Produtos"
+                ContentTemplate="{DataTemplate views:ProdutosPage}"
+                Route="ProdutosPage" />
+            <ShellContent
+                Title="Movimentações"
+                ContentTemplate="{DataTemplate views:MovimentacoesPage}"
+                Route="MovimentacoesPage" />
+        </Tab>
+
+        <ShellContent
+            Title="Alertas"
+            Icon="alert.png"
+            ContentTemplate="{DataTemplate views:AlertasPage}"
+            Route="AlertasPage" />
+    </TabBar>
+
+    <FlyoutItem Title="Dashboard Principal" Icon="home.png">
+        <ShellContent ContentTemplate="{DataTemplate views:HomePage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Reposição Urgente" Icon="alert.png">
+        <ShellContent ContentTemplate="{DataTemplate views:AlertasPage}" />
+    </FlyoutItem>
+
+</Shell>

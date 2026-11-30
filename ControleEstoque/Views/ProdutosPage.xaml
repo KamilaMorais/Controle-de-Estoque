@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ControleEstoque.Views.ProdutosPage"
+             Title="Produtos"
+             BackgroundColor="#F8FAFC">
+
+    <CollectionView x:Name="ListaProdutos" Margin="16">
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+                <!-- Card de cada item da lista -->
+                <Border StrokeShape="RoundRectangle 10"
+                        BackgroundColor="White"
+                        Stroke="#E2E8F0"
+                        Padding="14"
+                        Margin="0,0,0,10">
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{Binding Nome}" 
+                               FontSize="18" 
+                               FontAttributes="Bold" 
+                               TextColor="#1E293B" />
+
+                        <Label Text="{Binding Categoria}" 
+                               FontSize="13" 
+                               TextColor="#64748B" />
+
+                        <Label Text="{Binding Estoque, StringFormat='Em estoque: {0} unidades'}" 
+                               FontSize="14" 
+                               FontAttributes="Bold"
+                               TextColor="#F59E0B" />
+                    </VerticalStackLayout>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</ContentPage>
