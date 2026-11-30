@@ -16,7 +16,6 @@ public partial class MovimentacoesPage : ContentPage
 
         await DisplayAlert("Sucesso", "Movimentação registrada!", "OK");
 
-        // Limpa os campos após registrar
         ProdutoEntry.Text = string.Empty;
         QuantidadeEntry.Text = string.Empty;
     }
